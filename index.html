@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سما حكايتنا</title>
+<meta name="claude:search" content="A password-locked love gift: a night sky with ten stars. Tap each star to reveal an Arabic love message, and the stars join into a glowing heart.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--sky:#0b1033;--sky2:#2a1a55;--ink:#fff6e6;--gold:#ffd97a;--rose:#ff6b93;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;min-height:100vh;background:linear-gradient(var(--sky),var(--sky2)) var(--sky);color:var(--ink);font-family:Tahoma,sans-serif;text-align:center}
+main{max-width:400px;margin:auto;padding:28px 16px}[hidden]{display:none!important}
+h1{color:var(--gold);margin:8px 0}
+input,#go{width:100%;font:bold 1.1rem Tahoma;border:0;border-radius:30px;padding:13px;margin-top:12px;text-align:center}
+input{background:var(--ink);color:var(--sky)}#go{background:var(--rose);color:#fff}
+#sky{position:relative;width:100%;aspect-ratio:1;margin:10px 0}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#line{fill:none;stroke:var(--rose);stroke-width:1;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 3s,fill 2s 2.5s}
+#line.on{stroke-dashoffset:0;fill:#ff6b9333}
+.s{position:absolute;width:48px;height:48px;margin:-24px;padding:0;border:0;background:none;color:#8f8ac0;font-size:30px;cursor:pointer;animation:tw 2s ease-in-out infinite alternate}
+.s.lit{color:var(--gold);text-shadow:0 0 14px var(--gold);animation:none}
+@keyframes tw{to{transform:scale(1.25);color:#fff}}
+#msg{min-height:6em;font-size:1.25rem;line-height:1.9}
+.d{position:fixed;width:2px;height:2px;border-radius:2px;background:#fff;opacity:.5;pointer-events:none}
+</style></head><body><main>
+<section id="lock"><h1>✨ سما حكايتنا</h1><p>في سما كاملة مستنياكي</p><input id="pw" placeholder="الباسورد" autocomplete="off"><button id="go">افتحي السما</button><p id="err" role="status"></p></section>
+<section id="home" hidden><h1>دوسي على كل نجمة</h1><p id="count">0 من 10</p>
+<div id="sky"><svg viewBox="0 0 100 100"><path id="line"/></svg></div><p id="msg" role="status"></p></section></main>
+<script>
+var $=function(s){return document.querySelector(s)};
+var T=["من و أحنا عيال، ليكي مكان مختلف في حكايتي.", "دايما أول حد بروح احكيلوا", "في ناس بنعرفها، وفي ناس بتفضل جزء من عمرنا.", "ضحكتك دايمًا قادرة تهوّن أصعب الايام.", "بحس معاكي اننا في بيتي.", "يمكن غبنا عن بعض، بس عمر الأيام ما مسحت اللي كان.", "أجمل حاجة في حكايتنا إنها بدأت من غير ما نعرف إنها هتفضل جوانا كل ده.", "كان نفسي أحكيلك عن كل الأيام اللي عديت من غير ما نتكلم.", "في ناس وجودها في حياتنا بيبقى أكبر من مجرد سنين عدّت.", "ولو الزمن رجع بيا، هحب إن حكايتنا تكون من ضمن الحاجات اللي أعيشها تاني"];
+for(var i=0;i<60;i++){var d=document.createElement('i');d.className='d';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';document.body.appendChild(d)}
+function at(a){return [50+2.8*16*Math.pow(Math.sin(a),3),46-2.8*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))]}
+var path='';for(var j=0;j<=80;j++){var p=at(j/80*2*Math.PI);path+=(j?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}
+$('#line').setAttribute('d',path+'Z');
+var lit=0;
+T.forEach(function(t,i){var p=at(i/10*2*Math.PI),b=document.createElement('button');b.className='s';b.textContent='★';b.setAttribute('aria-label','نجمة '+(i+1));b.style.left=p[0]+'%';b.style.top=p[1]+'%';
+b.onclick=function(){$('#msg').textContent=t;if(b.className!=='s')return;b.className='s lit';lit++;$('#count').textContent=lit+' من 10';
+if(lit===10){$('#line').setAttribute('class','on');setTimeout(function(){$('#msg').textContent='من بين كل النجوم في نجمه هتفضل دايما مرتبطه بأجمل ذكرياتي 💖'},4000)}};$('#sky').appendChild(b)});
+function open_(){var v=$('#pw').value.replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)});
+var n=v.split(/\D+/).filter(Boolean).map(Number).join('-');if(v.trim()!=='2027'){$('#err').textContent='مش ده، جربي تاني';return}
+$('#lock').hidden=true;$('#home').hidden=false}
+$('#go').onclick=open_;$('#pw').onkeydown=function(e){if(e.key==='Enter')open_()};
+</script></body></html>
